@@ -1,0 +1,12 @@
+/**:
+  ros__parameters:
+    video_device: /dev/r550_camera
+    image_width: 640
+    image_height: 480
+    framerate: 30.0
+    pixel_format: mjpeg2rgb
+    io_method: mmap
+    frame_id: camera_optical_frame
+    camera_name: c70
+    camera_info_url: package://r550_bringup/config/c70.yaml
+    brightness: -1

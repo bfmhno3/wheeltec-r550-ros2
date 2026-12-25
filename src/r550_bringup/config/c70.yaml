@@ -1,0 +1,23 @@
+# NOT A CALIBRATION: a nominal pinhole model from the C70 datasheet (FOV H 64.5, V 50 degrees),
+# without distortion. Calibrate with `ros2 run camera_calibration cameracalibrator` and replace
+# this file before relying on bearings or marker distances.
+image_width: 640
+image_height: 480
+camera_name: c70
+camera_matrix:
+  rows: 3
+  cols: 3
+  data: [507.1, 0.0, 320.0, 0.0, 514.7, 240.0, 0.0, 0.0, 1.0]
+distortion_model: plumb_bob
+distortion_coefficients:
+  rows: 1
+  cols: 5
+  data: [0.0, 0.0, 0.0, 0.0, 0.0]
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+projection_matrix:
+  rows: 3
+  cols: 4
+  data: [507.1, 0.0, 320.0, 0.0, 0.0, 514.7, 240.0, 0.0, 0.0, 0.0, 1.0, 0.0]

@@ -1,0 +1,78 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+  - Class: nav2_rviz_plugins/Navigation 2
+    Name: Navigation 2
+Visualization Manager:
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Value: true
+    - Class: rviz_default_plugins/RobotModel
+      Description Topic:
+        Durability Policy: Transient Local
+        Value: /robot_description
+      Name: RobotModel
+      Value: true
+    - Class: rviz_default_plugins/TF
+      Marker Scale: 0.2
+      Name: TF
+      Value: false
+    - Class: rviz_default_plugins/LaserScan
+      Name: LaserScan
+      Topic:
+        Reliability Policy: Best Effort
+        Value: /scan
+      Size (m): 0.03
+      Value: true
+    - Class: rviz_default_plugins/Map
+      Name: Map
+      Topic:
+        Durability Policy: Transient Local
+        Value: /map
+      Value: true
+    - Class: rviz_default_plugins/Map
+      Name: Global Costmap
+      Color Scheme: costmap
+      Alpha: 0.4
+      Topic:
+        Durability Policy: Transient Local
+        Value: /global_costmap/costmap
+      Value: true
+    - Class: rviz_default_plugins/Map
+      Name: Local Costmap
+      Color Scheme: costmap
+      Alpha: 0.4
+      Topic:
+        Durability Policy: Transient Local
+        Value: /local_costmap/costmap
+      Value: true
+    - Class: rviz_default_plugins/Path
+      Name: Path
+      Topic:
+        Value: /plan
+      Value: true
+    - Class: rviz_default_plugins/Image
+      Name: Image
+      Topic:
+        Value: /camera/image_raw
+      Value: true
+  Global Options:
+    Fixed Frame: odom
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/SetInitialPose
+    - Class: nav2_rviz_plugins/GoalTool
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 4
+      Name: Current View
+      Pitch: 1.0
+      Value: Orbit (rviz)
+      Yaw: 3.14
+Window Geometry:
+  Height: 900
+  Width: 1400

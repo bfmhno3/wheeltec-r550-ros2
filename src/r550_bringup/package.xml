@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>r550_bringup</name>
+  <version>0.0.0</version>
+  <description>Launch files and configuration of the WHEELTEC R550.</description>
+  <maintainer email="858446559@qq.com">bfmhno3</maintainer>
+  <license>MIT</license>
+  <url type="repository">https://github.com/bfmhno3/wheeltec-r550-ros2</url>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>camera_calibration</exec_depend>
+  <exec_depend>image_transport_plugins</exec_depend>
+  <exec_depend>joy</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>nav2_collision_monitor</exec_depend>
+  <exec_depend>nav2_lifecycle_manager</exec_depend>
+  <exec_depend>nav2_rviz_plugins</exec_depend>
+  <exec_depend>r550_base</exec_depend>
+  <exec_depend>r550_description</exec_depend>
+  <exec_depend>r550_lidar</exec_depend>
+  <exec_depend>robot_localization</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>teleop_twist_joy</exec_depend>
+  <exec_depend>teleop_twist_keyboard</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>twist_mux</exec_depend>
+  <exec_depend>usb_cam</exec_depend>
+  <exec_depend>web_video_server</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

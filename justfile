@@ -68,6 +68,24 @@ render-model dest:
     cp -r --no-preserve=mode "$R550_RS/urdf/meshes" {{ dest }}/meshes
     sed 's|filename="meshes/|filename="package://r550_description/meshes/|' "$R550_RS/urdf/r550.urdf" > {{ dest }}/urdf/r550.urdf
 
+# Start the robot; lift the wheels off the ground first
+robot *args: build
+    #!/usr/bin/env bash
+    set -eo pipefail
+    source install/setup.bash
+    ros2 launch r550_bringup robot.launch.py {{ args }}
+
+# Show a running robot in RViz
+view *args: build
+    #!/usr/bin/env bash
+    set -eo pipefail
+    source install/setup.bash
+    ros2 launch r550_bringup view.launch.py {{ args }}
+
+# Drive with the keyboard; Shift strafes
+teleop:
+    ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -p stamped:=true -p frame_id:=base_footprint -p speed:=0.3 -p turn:=1.0 -r cmd_vel:=cmd_vel/teleop
+
 # Show the robot model in RViz; needs `just router` in another terminal
 display: build
     #!/usr/bin/env bash

@@ -1,0 +1,26 @@
+# Autonomous sources; their output goes through the collision monitor.
+autonomy_mux:
+  ros__parameters:
+    use_stamped: true
+    topics:
+      app:
+        topic: cmd_vel/app
+        timeout: 0.5
+        priority: 50
+      nav:
+        topic: cmd_vel/nav
+        timeout: 0.5
+        priority: 10
+# The operator bypasses the collision monitor, to drive out of a blocked state or without a lidar.
+twist_mux:
+  ros__parameters:
+    use_stamped: true
+    topics:
+      teleop:
+        topic: cmd_vel/teleop
+        timeout: 0.5
+        priority: 100
+      autonomy:
+        topic: cmd_vel/autonomy
+        timeout: 0.5
+        priority: 10

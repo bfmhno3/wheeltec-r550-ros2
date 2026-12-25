@@ -1,0 +1,13 @@
+# Stable device names for the R550. Imported by the robot's NixOS configuration.
+# The serial numbers distinguish the two USB serial adapters.
+
+# Controller: CH9102 or CP2102
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="55d4", ATTRS{serial}=="0002", MODE="0660", GROUP="dialout", SYMLINK+="r550_controller"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", ATTRS{serial}=="0002", MODE="0660", GROUP="dialout", SYMLINK+="r550_controller"
+
+# N10 lidar: CH9102 or CP2102
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="55d4", ATTRS{serial}=="0001", MODE="0660", GROUP="dialout", SYMLINK+="r550_lidar"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", ATTRS{serial}=="0001", MODE="0660", GROUP="dialout", SYMLINK+="r550_lidar"
+
+# WHEELTEC C70 camera, capture node only
+SUBSYSTEM=="video4linux", ATTR{index}=="0", ATTR{name}=="GENERAL WEBCAM*", MODE="0660", GROUP="video", SYMLINK+="r550_camera"

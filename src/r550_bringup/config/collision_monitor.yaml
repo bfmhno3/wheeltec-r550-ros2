@@ -1,0 +1,23 @@
+collision_monitor:
+  ros__parameters:
+    base_frame_id: base_footprint
+    odom_frame_id: odom
+    cmd_vel_in_topic: cmd_vel/autonomy_raw
+    cmd_vel_out_topic: cmd_vel/autonomy
+    state_topic: collision_monitor_state
+    source_timeout: 0.5
+    transform_tolerance: 0.2
+    polygons: [RobotApproach]
+    RobotApproach:
+      type: circle
+      # The robot's outer radius is 0.133 m.
+      radius: 0.15
+      action_type: approach
+      time_before_collision: 1.0
+      simulation_time_step: 0.1
+      min_points: 4
+      visualize: false
+    observation_sources: [scan]
+    scan:
+      type: scan
+      topic: scan
