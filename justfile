@@ -118,6 +118,13 @@ follow target *args: build
     source install/setup.bash
     ros2 launch r550_following following.launch.py target:={{ target }} {{ args }}
 
+# Control the robot in text; needs R550_LLM_API_KEY. Ask with `ros2 topic pub -1 /assistant/request std_msgs/msg/String "{data: ...}"`
+assistant *args: build
+    #!/usr/bin/env bash
+    set -eo pipefail
+    source install/setup.bash
+    ros2 launch r550_assistant assistant.launch.py {{ args }}
+
 # Show a running robot in RViz
 view *args: build
     #!/usr/bin/env bash

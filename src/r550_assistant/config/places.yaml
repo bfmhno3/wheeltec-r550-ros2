@@ -1,0 +1,4 @@
+# Places the assistant may navigate to, as name: [x in m, y in m, yaw in rad] in the map frame.
+# These fit the simulated flat; replace them with places of your own map.
+start: [0.0, 0.0, 0.0]
+second room: [3.0, 1.5, 0.0]
