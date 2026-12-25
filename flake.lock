@@ -58,11 +58,11 @@
     "r550-rs": {
       "flake": false,
       "locked": {
-        "lastModified": 1798020360,
-        "narHash": "sha256-CCcrB5UQ7TCCOfCa2fuHhGVQyRZKcV33RJ3FqsP2ffc=",
+        "lastModified": 1798190534,
+        "narHash": "sha256-n4fjaGF+ZihD7iHBO0rWJA0CBhnw/GrRw1Csvn0/KJE=",
         "owner": "bfmhno3",
         "repo": "wheeltec-r550-rs",
-        "rev": "757f8578270ab5cd66751daa5a85af7878c725ce",
+        "rev": "1cd94c5740d1af1dddc4d67490dd7cbb6f7db774",
         "type": "github"
       },
       "original": {
