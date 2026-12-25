@@ -66,6 +66,9 @@
               # Packages built in this workspace take precedence over the ones from Nix.
               underlay = true;
               paths = with pkgs.rosPackages.lyrical; [
+                # Listed directly because buildEnv otherwise gets only the `dev` output that
+                # dependents propagate, which lacks the CMake files.
+                ament-cmake-core
                 ament-cmake-ros
                 joint-state-publisher
                 launch-pytest

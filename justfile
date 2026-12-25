@@ -1,5 +1,7 @@
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
+model := "src/r550_description"
+
 # List recipes
 default:
     @just --list
@@ -39,8 +41,35 @@ test: build
     colcon test --base-paths src --event-handlers console_cohesion+ --return-code-on-test-failure
 
 # Run every check that needs no robot
-check: fmt-check typos lint test
+check: fmt-check typos model-check lint test
 
+# Copy the robot model from the r550-rs revision pinned in flake.lock
+sync-model:
+    rm -rf {{ model }}/meshes {{ model }}/urdf
+    just render-model {{ model }}
+
+# Fail if the robot model differs from the pinned r550-rs revision
+model-check:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    dir="$(mktemp -d)"
+    trap 'rm -rf "$dir"' EXIT
+    just render-model "$dir"
+    diff -r "$dir/urdf" {{ model }}/urdf
+    diff -r "$dir/meshes" {{ model }}/meshes
+
+[private]
+render-model dest:
+    mkdir -p {{ dest }}/urdf
+    cp -r --no-preserve=mode "$R550_RS/urdf/meshes" {{ dest }}/meshes
+    sed 's|filename="meshes/|filename="package://r550_description/meshes/|' "$R550_RS/urdf/r550.urdf" > {{ dest }}/urdf/r550.urdf
+
+# Show the robot model in RViz; needs `just router` in another terminal
+display: build
+    #!/usr/bin/env bash
+    set -eo pipefail
+    source install/setup.bash
+    ros2 launch r550_description display.launch.py
 # Run the Zenoh router, which nodes need to find each other
 router:
     ros2 run rmw_zenoh_cpp rmw_zenohd
