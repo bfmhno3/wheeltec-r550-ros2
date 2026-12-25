@@ -1,0 +1,19 @@
+following_server:
+  ros__parameters:
+    controller_frequency: 20.0
+    detection_timeout: 1.0
+    base_frame: base_footprint
+    fixed_frame: odom
+    odom_topic: odom
+    desired_distance: 0.6
+    linear_tolerance: 0.1
+    angular_tolerance: 0.15
+    skip_orientation: true
+    search_by_rotating: false
+    max_retries: 3
+    controller:
+      # The server's own check needs a costmap; the collision monitor protects it instead.
+      use_collision_detection: false
+      v_linear_min: 0.05
+      v_linear_max: 0.3
+      v_angular_max: 1.0

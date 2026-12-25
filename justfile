@@ -111,6 +111,13 @@ explore *args: build
     source install/setup.bash
     ros2 launch r550_exploration exploration.launch.py {{ args }}
 
+# Detect a target to follow; start with `ros2 action send_goal /follow_object nav2_msgs/action/FollowObject "{pose_topic: follow/<target>/pose}"`
+follow target *args: build
+    #!/usr/bin/env bash
+    set -eo pipefail
+    source install/setup.bash
+    ros2 launch r550_following following.launch.py target:={{ target }} {{ args }}
+
 # Show a running robot in RViz
 view *args: build
     #!/usr/bin/env bash
