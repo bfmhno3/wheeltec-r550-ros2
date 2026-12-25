@@ -142,6 +142,12 @@
             # Mesa built against the same nixpkgs.
             export LD_LIBRARY_PATH="${pkgs.mesa}/lib''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 
+          ''
+          # The Gazebo window needs QML modules that its package does not bring along.
+          + pkgs.lib.optionalString pkgs.stdenv.hostPlatform.isx86_64 ''
+            export QML_IMPORT_PATH="${pkgs.qt6.qtdeclarative}/lib/qt-6/qml:${pkgs.qt6.qt5compat}/lib/qt-6/qml''${QML_IMPORT_PATH:+:$QML_IMPORT_PATH}"
+          ''
+          + ''
             # Completion needs an interactive shell; direnv only exports variables.
             if [[ $- == *i* && -z ''${DIRENV_IN_ENVRC-} ]]; then
               eval "$(${pkgs.python3Packages.argcomplete}/bin/register-python-argcomplete ros2)"
