@@ -5,7 +5,12 @@ import xml.etree.ElementTree as ET
 
 from ament_index_python.packages import get_package_share_path
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction
+from launch.actions import (
+    DeclareLaunchArgument,
+    IncludeLaunchDescription,
+    OpaqueFunction,
+    SetEnvironmentVariable,
+)
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
@@ -156,6 +161,8 @@ def simulation(context):
     port = LaunchConfiguration("port")
     use_sim_time = {"use_sim_time": True}
     return [
+        # The dev shell turns Qt's high-DPI scaling off for RViz; the Gazebo window needs it.
+        SetEnvironmentVariable("QT_ENABLE_HIGHDPI_SCALING", "1"),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(str(gz_sim)),
             launch_arguments={"gz_args": gz_args, "on_exit_shutdown": "true"}.items(),

@@ -127,7 +127,8 @@
             CMAKE_EXPORT_COMPILE_COMMANDS = "ON";
             # RViz renders through GLX, which Qt's Wayland backend does not provide.
             QT_QPA_PLATFORM = "xcb";
-            # With Qt's high-DPI scaling the RViz 3D view flickers under XWayland.
+            # With Qt's high-DPI scaling the RViz 3D view flickers under XWayland. The simulation launch
+            # file turns it on again for Gazebo.
             QT_ENABLE_HIGHDPI_SCALING = "0";
             R550_RS = "${r550-rs}";
             # Lets headless Gazebo render with the same Mesa as RViz.
