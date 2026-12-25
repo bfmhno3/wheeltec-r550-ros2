@@ -1,0 +1,9 @@
+/build
+/install
+/log
+/.direnv
+/result
+/result-*
+__pycache__/
+.pytest_cache/
+.ruff_cache/
