@@ -82,10 +82,16 @@
           env = {
             CMAKE_BUILD_TYPE = "RelWithDebInfo";
             CMAKE_EXPORT_COMPILE_COMMANDS = "ON";
+            # RViz renders through GLX, which Qt's Wayland backend does not provide.
+            QT_QPA_PLATFORM = "xcb";
             R550_RS = "${r550-rs}";
             RMW_IMPLEMENTATION = "rmw_zenoh_cpp";
           };
           shellHook = ''
+            # The host's GL driver can need a newer glibc than this shell has, so RViz must load the
+            # Mesa built against the same nixpkgs.
+            export LD_LIBRARY_PATH="${pkgs.mesa}/lib''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+
             # Completion needs an interactive shell; direnv only exports variables.
             if [[ $- == *i* && -z ''${DIRENV_IN_ENVRC-} ]]; then
               eval "$(${pkgs.python3Packages.argcomplete}/bin/register-python-argcomplete ros2)"
