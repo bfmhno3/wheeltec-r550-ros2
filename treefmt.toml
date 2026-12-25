@@ -1,0 +1,27 @@
+[formatter.cmake]
+command = "gersemi"
+options = ["--in-place", "--indent", "2", "--no-warn-about-unknown-commands"]
+includes = ["CMakeLists.txt", "*.cmake"]
+
+[formatter.cpp]
+command = "clang-format"
+options = ["-i"]
+includes = ["*.cpp", "*.hpp"]
+
+[formatter.nix]
+command = "nixfmt"
+includes = ["*.nix"]
+
+[formatter.python]
+command = "ruff"
+options = ["format"]
+includes = ["*.py"]
+
+[formatter.toml]
+command = "taplo"
+options = ["format"]
+includes = ["*.toml"]
+
+[formatter.yaml]
+command = "yamlfmt"
+includes = ["*.yaml", "*.yml"]
