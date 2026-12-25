@@ -111,7 +111,7 @@ explore *args: build
     source install/setup.bash
     ros2 launch r550_exploration exploration.launch.py {{ args }}
 
-# Detect a target to follow; start with `ros2 action send_goal /follow_object nav2_msgs/action/FollowObject "{pose_topic: follow/<target>/pose}"`
+# Detect a target to follow; start with `ros2 action send_goal /follow_object nav2_msgs/action/FollowObject "{pose_topic: follow/<target>/pose}"`; a line with `/line_follower/enable`
 follow target *args: build
     #!/usr/bin/env bash
     set -eo pipefail

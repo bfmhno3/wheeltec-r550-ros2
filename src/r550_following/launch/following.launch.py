@@ -1,4 +1,5 @@
-"""Follow a target. Launching only detects it; a `follow_object` goal starts the robot."""
+"""Follow a target. Launching only detects it: a `follow_object` goal, or for a line the
+`line_follower/enable` service, starts the robot."""
 
 from ament_index_python.packages import get_package_share_path
 from launch import LaunchDescription
@@ -41,11 +42,19 @@ def visual_detector():
 POSE_DETECTORS = {"laser": laser_detector, "aruco": aruco_detector, "visual": visual_detector}
 
 
+def line_follower():
+    return Node(package="r550_following", executable="line_follower_node", name="line_follower")
+
+
 def following(context):
     target = LaunchConfiguration("target").perform(context)
     config = get_package_share_path("r550_following") / "config" / "following.yaml"
+    # The line follower drives by itself once `line_follower/enable` is called.
+    if target == "line":
+        return [line_follower()]
     if target not in POSE_DETECTORS:
-        raise RuntimeError(f"unknown target '{target}', choose from {sorted(POSE_DETECTORS)}")
+        choices = sorted([*POSE_DETECTORS, "line"])
+        raise RuntimeError(f"unknown target '{target}', choose from {choices}")
     return [
         POSE_DETECTORS[target](),
         Node(

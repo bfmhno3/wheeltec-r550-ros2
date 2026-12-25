@@ -11,6 +11,7 @@ find_package(geometry_msgs REQUIRED)
 find_package(OpenCV REQUIRED COMPONENTS calib3d core imgproc tracking)
 find_package(rclcpp REQUIRED)
 find_package(sensor_msgs REQUIRED)
+find_package(std_srvs REQUIRED)
 find_package(tf2_ros REQUIRED)
 
 add_library(${PROJECT_NAME}_laser_target src/laser_target.cpp)
@@ -48,15 +49,37 @@ target_link_libraries(
   tf2_ros::tf2_ros
 )
 
-install(TARGETS laser_target_node visual_target_node DESTINATION lib/${PROJECT_NAME})
+add_library(${PROJECT_NAME}_line_detector src/line_detector.cpp)
+target_include_directories(
+  ${PROJECT_NAME}_line_detector
+  PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+target_link_libraries(${PROJECT_NAME}_line_detector opencv_core opencv_imgproc)
+
+add_executable(line_follower_node src/line_follower_node.cpp)
+target_link_libraries(
+  line_follower_node
+  ${PROJECT_NAME}_line_detector
+  cv_bridge::cv_bridge
+  ${geometry_msgs_TARGETS}
+  rclcpp::rclcpp
+  ${sensor_msgs_TARGETS}
+  ${std_srvs_TARGETS}
+)
+
+install(TARGETS laser_target_node line_follower_node visual_target_node DESTINATION lib/${PROJECT_NAME})
 install(DIRECTORY config launch DESTINATION share/${PROJECT_NAME})
 
 if(BUILD_TESTING)
   find_package(ament_cmake_gtest REQUIRED)
+  find_package(ament_cmake_ros REQUIRED)
   ament_add_gtest(test_laser_target test/test_laser_target.cpp)
   target_link_libraries(test_laser_target ${PROJECT_NAME}_laser_target)
   ament_add_gtest(test_box_bearing test/test_box_bearing.cpp)
   target_link_libraries(test_box_bearing ${PROJECT_NAME}_box_bearing)
+  ament_add_gtest(test_line_detector test/test_line_detector.cpp)
+  target_link_libraries(test_line_detector ${PROJECT_NAME}_line_detector)
+  ament_add_ros_isolated_pytest_test(test_line_follower test/test_line_follower.py)
 endif()
 
 ament_package()
