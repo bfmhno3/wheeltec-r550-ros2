@@ -33,7 +33,7 @@ target_link_libraries(
 )
 
 install(TARGETS emulator_node DESTINATION lib/${PROJECT_NAME})
-install(DIRECTORY config launch worlds DESTINATION share/${PROJECT_NAME})
+install(DIRECTORY config launch maps worlds DESTINATION share/${PROJECT_NAME})
 
 if(BUILD_TESTING)
   find_package(ament_cmake_gtest REQUIRED)
@@ -44,8 +44,18 @@ if(BUILD_TESTING)
 
   # Gazebo tests need a GPU or software EGL: `just sim-test` runs them, `just test` does not.
   if(ros_gz_sim_FOUND)
-    foreach(name test_simulation)
-      ament_add_ros_isolated_pytest_test(${name} test/${name}.py TIMEOUT 180)
+    foreach(
+      name
+      test_collision_monitor
+      test_exploration
+      test_follow_aruco
+      test_follow_laser
+      test_follow_line
+      test_localization
+      test_navigation
+      test_simulation
+    )
+      ament_add_ros_isolated_pytest_test(${name} test/${name}.py TIMEOUT 300)
       set_property(TEST ${name} APPEND PROPERTY LABELS gazebo)
       set_property(TEST ${name} APPEND PROPERTY ENVIRONMENT GZ_PARTITION=r550_${name})
     endforeach()

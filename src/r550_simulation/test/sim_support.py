@@ -7,10 +7,12 @@ import time
 
 import rclpy
 from ament_index_python.packages import get_package_share_path
-from geometry_msgs.msg import TwistStamped
+from geometry_msgs.msg import PoseStamped, TwistStamped
 from launch.actions import IncludeLaunchDescription
 from launch.launch_description_sources import PythonLaunchDescriptionSource
+from nav2_msgs.action import FollowObject, NavigateToPose
 from nav_msgs.msg import Odometry
+from rclpy.action import ActionClient
 from rclpy.parameter import Parameter
 from tf2_ros import Buffer, TransformListener
 
@@ -98,3 +100,48 @@ class Robot:
         """Lets `seconds` of simulation time pass."""
         end = self.now() + seconds
         assert self.wait(lambda: self.now() >= end, 5 * seconds + 10)
+
+
+def navigate(robot, x, y, timeout_s):
+    """Sends a NavigateToPose goal and returns its status, or None after `timeout_s` of sim time."""
+    client = ActionClient(robot.node, NavigateToPose, "navigate_to_pose")
+    goal = NavigateToPose.Goal()
+    goal.pose.header.frame_id = "map"
+    goal.pose.pose.position.x = x
+    goal.pose.pose.position.y = y
+    assert client.wait_for_server(timeout_sec=60.0)
+
+    def send():
+        # Goals are rejected until Nav2 is active.
+        future = client.send_goal_async(goal)
+        robot.wait(future.done, 10.0)
+        if future.done() and future.result().accepted:
+            return future.result()
+        deadline = time.monotonic() + 1.0
+        robot.wait(lambda: time.monotonic() > deadline, 2.0)
+        return None
+
+    handle = robot.wait(send, 90.0)
+    assert handle, "goal never accepted"
+    result = handle.get_result_async()
+    end = robot.now() + timeout_s
+    robot.wait(lambda: result.done() or robot.now() > end, 5 * timeout_s)
+    return result.result().status if result.done() else None
+
+
+def follow(robot, target):
+    """Sends a FollowObject goal for `follow/<target>/pose` once the detector sees the target."""
+    topic = f"follow/{target}/pose"
+    poses = []
+    robot.node.create_subscription(PoseStamped, topic, poses.append, 1)
+    client = ActionClient(robot.node, FollowObject, "follow_object")
+    assert client.wait_for_server(timeout_sec=60.0)
+    assert robot.wait(lambda: poses, 90.0), f"no {target} target detected"
+
+    def send():
+        # Goals are rejected until the server is active.
+        future = client.send_goal_async(FollowObject.Goal(pose_topic=topic))
+        robot.wait(future.done, 10.0)
+        return future.result() if future.done() and future.result().accepted else None
+
+    assert robot.wait(send, 60.0), "goal never accepted"
