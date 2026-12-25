@@ -17,9 +17,12 @@
   <exec_depend>nav2_lifecycle_manager</exec_depend>
   <exec_depend>opennav_following</exec_depend>
 
+  <depend>cv_bridge</depend>
   <depend>geometry_msgs</depend>
+  <depend>libopencv-dev</depend>
   <depend>rclcpp</depend>
   <depend>sensor_msgs</depend>
+  <depend>tf2_ros</depend>
 
   <test_depend>ament_cmake_gtest</test_depend>
 

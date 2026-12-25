@@ -33,8 +33,12 @@ def aruco_detector():
     )
 
 
+def visual_detector():
+    return Node(package="r550_following", executable="visual_target_node", name="visual_target")
+
+
 # Detectors that publish a pose for Nav2's following server.
-POSE_DETECTORS = {"laser": laser_detector, "aruco": aruco_detector}
+POSE_DETECTORS = {"laser": laser_detector, "aruco": aruco_detector, "visual": visual_detector}
 
 
 def following(context):
