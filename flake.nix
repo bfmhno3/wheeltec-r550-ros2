@@ -84,6 +84,8 @@
             CMAKE_EXPORT_COMPILE_COMMANDS = "ON";
             # RViz renders through GLX, which Qt's Wayland backend does not provide.
             QT_QPA_PLATFORM = "xcb";
+            # With Qt's high-DPI scaling the RViz 3D view flickers under XWayland.
+            QT_ENABLE_HIGHDPI_SCALING = "0";
             R550_RS = "${r550-rs}";
             RMW_IMPLEMENTATION = "rmw_zenoh_cpp";
           };
