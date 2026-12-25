@@ -82,6 +82,28 @@ sim *args: build
     source install/setup.bash
     ros2 launch r550_simulation simulation.launch.py {{ args }}
 
+# Map while driving; needs `just robot` or `just sim`
+slam *args: build
+    #!/usr/bin/env bash
+    set -eo pipefail
+    source install/setup.bash
+    ros2 launch r550_navigation slam.launch.py {{ args }}
+
+# Navigate in a saved map; needs `just robot` or `just sim`
+nav map *args: build
+    #!/usr/bin/env bash
+    set -eo pipefail
+    source install/setup.bash
+    ros2 launch r550_navigation navigation.launch.py map:={{ map }} {{ args }}
+
+# Save the map being built as src/r550_navigation/maps/<name>
+save-map name: build
+    #!/usr/bin/env bash
+    set -eo pipefail
+    source install/setup.bash
+    mkdir -p src/r550_navigation/maps
+    ros2 run nav2_map_server map_saver_cli -f src/r550_navigation/maps/{{ name }}
+
 # Show a running robot in RViz
 view *args: build
     #!/usr/bin/env bash
