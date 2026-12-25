@@ -12,7 +12,16 @@ def generate_launch_description():
     return LaunchDescription(
         [
             DeclareLaunchArgument("use_sim_time", default_value="false"),
+            DeclareLaunchArgument(
+                "fixed_frame",
+                default_value="odom",
+                description="map for navigation: AMCL ignores initial poses given in another frame",
+            ),
             SetParameter(name="use_sim_time", value=LaunchConfiguration("use_sim_time")),
-            Node(package="rviz2", executable="rviz2", arguments=["-d", str(rviz)]),
+            Node(
+                package="rviz2",
+                executable="rviz2",
+                arguments=["-d", str(rviz), "-f", LaunchConfiguration("fixed_frame")],
+            ),
         ]
     )
