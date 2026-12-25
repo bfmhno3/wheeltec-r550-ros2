@@ -104,6 +104,13 @@ save-map name: build
     mkdir -p src/r550_navigation/maps
     ros2 run nav2_map_server map_saver_cli -f src/r550_navigation/maps/{{ name }}
 
+# Explore and map; start with `ros2 service call /exploration/enable std_srvs/srv/SetBool "{data: true}"`
+explore *args: build
+    #!/usr/bin/env bash
+    set -eo pipefail
+    source install/setup.bash
+    ros2 launch r550_exploration exploration.launch.py {{ args }}
+
 # Show a running robot in RViz
 view *args: build
     #!/usr/bin/env bash
