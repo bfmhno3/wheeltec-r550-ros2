@@ -133,6 +133,9 @@
             # Lets headless Gazebo render with the same Mesa as RViz.
             __EGL_VENDOR_LIBRARY_DIRS = "${pkgs.mesa}/share/glvnd/egl_vendor.d";
             RMW_IMPLEMENTATION = "rmw_zenoh_cpp";
+            # Gazebo runs on one machine. Its default multicast discovery finds nothing on hosts
+            # whose multicast route goes to an interface that does not loop back.
+            GZ_IP = "127.0.0.1";
           };
           shellHook = ''
             # The host's GL driver can need a newer glibc than this shell has, so RViz must load the

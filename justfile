@@ -75,6 +75,13 @@ robot *args: build
     source install/setup.bash
     ros2 launch r550_bringup robot.launch.py {{ args }}
 
+# Simulate the robot in Gazebo
+sim *args: build
+    #!/usr/bin/env bash
+    set -eo pipefail
+    source install/setup.bash
+    ros2 launch r550_simulation simulation.launch.py {{ args }}
+
 # Show a running robot in RViz
 view *args: build
     #!/usr/bin/env bash
