@@ -11,8 +11,30 @@ def laser_detector():
     return Node(package="r550_following", executable="laser_target_node", name="laser_target")
 
 
+def aruco_detector():
+    return Node(
+        package="aruco_ros",
+        executable="single",
+        name="aruco_single",
+        parameters=[
+            {
+                "image_is_rectified": False,
+                "marker_size": 0.1,
+                "marker_id": 582,
+                "camera_frame": "camera_optical_frame",
+                "marker_frame": "aruco_marker",
+            }
+        ],
+        remappings=[
+            ("/image", "camera/image_raw"),
+            ("/camera_info", "camera/camera_info"),
+            ("aruco_single/pose", "follow/aruco/pose"),
+        ],
+    )
+
+
 # Detectors that publish a pose for Nav2's following server.
-POSE_DETECTORS = {"laser": laser_detector}
+POSE_DETECTORS = {"laser": laser_detector, "aruco": aruco_detector}
 
 
 def following(context):
