@@ -36,9 +36,13 @@ lint: build
         run-clang-tidy -quiet -p "$(dirname "$database")" "^$PWD/src/"
     done
 
-# Run all tests
+# Run all tests except the Gazebo ones
 test: build
-    colcon test --base-paths src --event-handlers console_cohesion+ --return-code-on-test-failure
+    colcon test --base-paths src --event-handlers console_cohesion+ --return-code-on-test-failure --ctest-args -LE gazebo
+
+# Run the Gazebo tests; needs a GPU or software EGL
+sim-test: build
+    colcon test --base-paths src --packages-select r550_simulation --event-handlers console_cohesion+ --return-code-on-test-failure --ctest-args -L gazebo
 
 # Run every check that needs no robot
 check: fmt-check typos model-check lint test

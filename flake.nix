@@ -62,21 +62,64 @@
             pkgs.treefmt
             pkgs.typos
             pkgs.yamlfmt
+            pkgs.curl
+            pkgs.nlohmann_json
             (pkgs.rosPackages.lyrical.buildEnv {
               # Packages built in this workspace take precedence over the ones from Nix.
               underlay = true;
-              paths = with pkgs.rosPackages.lyrical; [
-                # Listed directly because buildEnv otherwise gets only the `dev` output that
-                # dependents propagate, which lacks the CMake files.
-                ament-cmake-core
-                ament-cmake-ros
-                joint-state-publisher
-                launch-pytest
-                rmw-zenoh-cpp
-                robot-state-publisher
-                ros-base
-                rviz2
-              ];
+              paths =
+                with pkgs.rosPackages.lyrical;
+                [
+                  # Listed directly because buildEnv otherwise gets only the `dev` output that
+                  # dependents propagate, which lacks the CMake files.
+                  ament-cmake-core
+                  ament-cmake-gtest
+                  ament-cmake-ros
+                  aruco-ros
+                  camera-calibration
+                  cv-bridge
+                  diagnostic-updater
+                  image-transport
+                  image-transport-plugins
+                  joint-state-publisher
+                  joy
+                  launch-pytest
+                  nav2-amcl
+                  nav2-behaviors
+                  nav2-bt-navigator
+                  nav2-collision-monitor
+                  nav2-controller
+                  nav2-lifecycle-manager
+                  nav2-map-server
+                  nav2-mppi-controller
+                  nav2-msgs
+                  nav2-navfn-planner
+                  nav2-planner
+                  nav2-rviz-plugins
+                  nav2-smoother
+                  nav2-velocity-smoother
+                  nav2-waypoint-follower
+                  opennav-following
+                  rmw-zenoh-cpp
+                  robot-localization
+                  robot-state-publisher
+                  ros-base
+                  rviz2
+                  slam-toolbox
+                  teleop-twist-joy
+                  teleop-twist-keyboard
+                  tf2-geometry-msgs
+                  twist-mux
+                  usb-cam
+                  web-video-server
+                  yaml-cpp-vendor
+                ]
+                # Gazebo is only used on the development PC, not on the Pi.
+                ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isx86_64 [
+                  ros-gz-bridge
+                  ros-gz-image
+                  ros-gz-sim
+                ];
             })
           ];
           env = {
@@ -87,6 +130,8 @@
             # With Qt's high-DPI scaling the RViz 3D view flickers under XWayland.
             QT_ENABLE_HIGHDPI_SCALING = "0";
             R550_RS = "${r550-rs}";
+            # Lets headless Gazebo render with the same Mesa as RViz.
+            __EGL_VENDOR_LIBRARY_DIRS = "${pkgs.mesa}/share/glvnd/egl_vendor.d";
             RMW_IMPLEMENTATION = "rmw_zenoh_cpp";
           };
           shellHook = ''
