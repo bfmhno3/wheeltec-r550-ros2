@@ -15,6 +15,7 @@ Visualization Manager:
       Name: RobotModel
       Value: true
     - Class: rviz_default_plugins/TF
+      Marker Scale: 0.2
       Name: TF
       Value: true
   Global Options:
